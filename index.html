@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Уютная кухня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --terracotta: #c0522a;
+      --terracotta-hover: #a84420;
+      --olive: #4a5c2f;
+      --olive-hover: #3a4a24;
+      --text-dark: #1a1612;
+      --text-mid: #4a4138;
+      --text-light: #7a6e65;
+      --border: #ddd5c8;
+      --accordion-bg: #f0ebe1;
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-ui: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .logo img {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+    }
+    .logo span span {
+      color: var(--terracotta);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    nav a {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-mid);
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a:focus { color: var(--text-dark); }
+    nav a.nav-booking {
+      color: var(--terracotta);
+    }
+    nav a.nav-booking:hover, nav a.nav-booking:focus {
+      color: var(--terracotta-hover);
+      text-decoration: underline;
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    /* ─── HERO ─── */
+    .hero { padding-top: 32px; }
+    .hero-image {
+      width: 100%;
+      aspect-ratio: 16/7;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #c8b89a;
+      margin-bottom: 28px;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: var(--terracotta-hover);
+      outline: none;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* ─── ATMOSPHERE LINK ─── */
+    .atmosphere-link {
+      margin-top: 36px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      color: var(--text-mid);
+    }
+    .atmosphere-link a {
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+    .atmosphere-link a:hover, .atmosphere-link a:focus {
+      text-decoration: underline;
+    }
+
+    /* ─── SLIDER ─── */
+    .slider-section {
+      margin-top: 32px;
+    }
+    .slider-wrapper {
+      position: relative;
+    }
+    .slider-track-outer {
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .slider-track {
+      display: flex;
+      gap: 12px;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .slide {
+      flex: 0 0 calc((100% - 24px) / 3);
+      aspect-ratio: 4/3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #d0c4b4;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* arrow buttons */
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text-dark);
+      z-index: 10;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .slider-btn:hover, .slider-btn:focus {
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      outline: none;
+    }
+    .slider-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .slider-btn-prev { left: -18px; }
+    .slider-btn-next { right: -18px; }
+
+    /* dots */
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dot.active {
+      background: var(--terracotta);
+      transform: scale(1.2);
+    }
+
+    /* mobile slider */
+    @media (max-width: 600px) {
+      .slide {
+        flex: 0 0 100%;
+      }
+      .slider-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        background: rgba(255,255,255,0.88);
+        /* overlay on top of the image */
+      }
+      .slider-btn-prev { left: 8px; }
+      .slider-btn-next { right: 8px; }
+    }
+
+    /* ─── ACCORDION ─── */
+    .faq-section {
+      margin-top: 56px;
+    }
+    .faq-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      background: var(--warm-white);
+      border: none;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      text-align: left;
+      transition: background 0.2s;
+    }
+    .accordion-trigger:hover, .accordion-trigger:focus {
+      background: var(--cream);
+      outline: none;
+    }
+    .accordion-icon {
+      font-size: 20px;
+      color: var(--text-light);
+      flex-shrink: 0;
+      margin-left: 12px;
+      line-height: 1;
+      font-weight: 300;
+      transition: transform 0.3s;
+    }
+    .accordion-trigger[aria-expanded="false"] .accordion-icon {
+      content: '+';
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      background: var(--accordion-bg);
+    }
+    .accordion-body.open {
+      max-height: 200px;
+    }
+    .accordion-body-inner {
+      padding: 14px 20px 18px;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ─── BOOKING FORM ─── */
+    .booking-section {
+      margin-top: 48px;
+    }
+    .booking-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 32px 36px;
+      background: var(--warm-white);
+    }
+    .booking-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+    .booking-card .subtitle {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--text-dark);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+    .form-group input:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(192, 82, 42, 0.15);
+    }
+    .form-group input.error {
+      border-color: #c0392b;
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+    }
+    .error-msg {
+      font-size: 12px;
+      color: #c0392b;
+      margin-top: 4px;
+      display: none;
+      font-family: var(--font-ui);
+    }
+    .error-msg.visible { display: block; }
+    .btn-submit {
+      display: inline-block;
+      background: var(--olive);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 32px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover, .btn-submit:focus {
+      background: var(--olive-hover);
+      outline: none;
+    }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      padding: 24px;
+    }
+    .modal-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 40px 36px 36px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .modal-overlay.visible .modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .modal-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    .modal-card p {
+      font-size: 15px;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .btn-close-modal {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 36px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-close-modal:hover, .btn-close-modal:focus {
+      background: #e8e0d5;
+      outline: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .header-inner { padding: 14px 16px; }
+      main { padding: 0 16px 48px; }
+      .logo { font-size: 17px; }
+      nav { gap: 16px; }
+      .hero { padding-top: 20px; }
+      .hero-image { aspect-ratio: 4/3; border-radius: 12px; }
+      .booking-card { padding: 22px 18px 26px; }
+      .modal-card { padding: 28px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Уютная кухня — главная">
+        <img src="Frame (1) (1).png" alt="Уютная кухня логотип" width="36" height="36" />
+        <span>Уютная <span>кухня</span></span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#booking" class="nav-booking">К бронированию</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-image">
+        <img
+          src="heroImg.png"
+          alt="Уютный интерьер ресторана с деревянными столами и мягким освещением"
+        />
+      </div>
+      <h1 id="hero-heading">Домашняя кухня в центре города</h1>
+      <p>Бронируйте стол онлайн — мы подготовим всё к вашему приходу.</p>
+      <a href="#booking" class="btn-primary">Забронировать стол</a>
+    </section>
+
+    <!-- ATMOSPHERE LINK -->
+    <p class="atmosphere-link">
+      Нравится атмосфера? <a href="#booking">перейти к форме бронирования</a>
+    </p>
+
+    <!-- SLIDER -->
+    <section class="slider-section" aria-label="Галерея кафе">
+      <div class="slider-wrapper">
+        <button class="slider-btn slider-btn-prev" id="sliderPrev" aria-label="Предыдущий слайд">&#8249;</button>
+        <div class="slider-track-outer">
+          <div class="slider-track" id="sliderTrack" role="list">
+            <!-- Slides injected by JS -->
+          </div>
+        </div>
+        <button class="slider-btn slider-btn-next" id="sliderNext" aria-label="Следующий слайд">&#8250;</button>
+      </div>
+      <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Слайды галереи"></div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Частые вопросы</h2>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="true" aria-controls="faq1-body" id="faq1-trigger">
+          Часы работы
+          <span class="accordion-icon" aria-hidden="true">−</span>
+        </button>
+        <div class="accordion-body open" id="faq1-body" role="region" aria-labelledby="faq1-trigger">
+          <div class="accordion-body-inner">
+            Пн–Чт 10:00–22:00 · Пт–Сб 10:00–23:00 · Вс 11:00–21:00
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="true" aria-controls="faq2-body" id="faq2-trigger">
+          Как добраться
+          <span class="accordion-icon" aria-hidden="true">−</span>
+        </button>
+        <div class="accordion-body open" id="faq2-body" role="region" aria-labelledby="faq2-trigger">
+          <div class="accordion-body-inner">
+            м. Тверская, 5 минут пешком. Вход со двора, домофон 42.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="true" aria-controls="faq3-body" id="faq3-trigger">
+          Детям и особые пожелания
+          <span class="accordion-icon" aria-hidden="true">−</span>
+        </button>
+        <div class="accordion-body open" id="faq3-body" role="region" aria-labelledby="faq3-trigger">
+          <div class="accordion-body-inner">
+            Детское меню и стульчики. Сообщите об аллергиях в форме бронирования.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section class="booking-section" id="booking" aria-labelledby="booking-heading">
+      <div class="booking-card">
+        <h2 id="booking-heading">Бронирование стола</h2>
+        <p class="subtitle">Заполните поля — перезвоним для подтверждения.</p>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="firstName">Имя</label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name" required />
+            <span class="error-msg" id="firstNameError">Пожалуйста, введите имя</span>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Фамилия</label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name" required />
+            <span class="error-msg" id="lastNameError">Пожалуйста, введите фамилию</span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+            <span class="error-msg" id="emailError">Введите корректный email</span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+            <span class="error-msg" id="phoneError">Пожалуйста, введите телефон</span>
+          </div>
+          <button type="submit" class="btn-submit">Отправить</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <h3 id="modal-heading">Заявка отправлена</h3>
+      <p>Спасибо! Мы свяжемся с Вами в ближайшее время для подтверждения брони.</p>
+      <button class="btn-close-modal" id="closeModal">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    // ────────────────────────────────────────────────
+    // SLIDER
+    // ────────────────────────────────────────────────
+    const slideImages = [
+      { src: 'c1.png', alt: 'Блюдо из запечённых овощей' },
+      { src: 'c2.png', alt: 'Стакан кофе' },
+      { src: 'c3.png', alt: 'Шоколадные конфеты с орехами' },
+      { src: 'c4.png', alt: 'Фасад уютного кафе' },
+      { src: 'c5.png', alt: 'Салат с зеленью и ягодами' },
+      { src: 'c6.png', alt: 'Приготовление на гриле' },
+      { src: 'c7.png', alt: 'Хлеб на тарелке' },
+      { src: 'c8.png', alt: 'Коктейли с фруктами' },
+      { src: 'c9.png', alt: 'Блюдо на белой тарелке' },
+    ];
+
+    const track = document.getElementById('sliderTrack');
+    const dotsContainer = document.getElementById('sliderDots');
+    const btnPrev = document.getElementById('sliderPrev');
+    const btnNext = document.getElementById('sliderNext');
+
+    let currentIndex = 0;
+
+    function isMobile() { return window.innerWidth <= 600; }
+    function slidesVisible() { return isMobile() ? 1 : 3; }
+
+    // Build slides
+    slideImages.forEach((img, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+      slide.setAttribute('role', 'listitem');
+      const image = document.createElement('img');
+      image.src = img.src;
+      image.alt = img.alt;
+      image.loading = i < 3 ? 'eager' : 'lazy';
+      slide.appendChild(image);
+      track.appendChild(slide);
+    });
+
+    // Build dots
+    slideImages.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Слайд ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function updateSlider() {
+      const visible = slidesVisible();
+      const gap = 12;
+      const slideWidth = (track.parentElement.offsetWidth - gap * (visible - 1)) / visible;
+      const offset = currentIndex * (slideWidth + gap);
+      track.style.transform = `translateX(-${offset}px)`;
+
+      // Update dots
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+
+      // Update arrows
+      const maxIndex = slideImages.length - visible;
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex >= maxIndex;
+    }
+
+    function goTo(index) {
+      const visible = slidesVisible();
+      const maxIndex = slideImages.length - visible;
+      currentIndex = Math.max(0, Math.min(index, maxIndex));
+      updateSlider();
+    }
+
+    btnPrev.addEventListener('click', () => goTo(currentIndex - 1));
+    btnNext.addEventListener('click', () => goTo(currentIndex + 1));
+
+    // Touch/swipe
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(currentIndex + (diff > 0 ? 1 : -1));
+    });
+
+    window.addEventListener('resize', () => {
+      currentIndex = 0;
+      updateSlider();
+    });
+
+    updateSlider();
+
+    // ────────────────────────────────────────────────
+    // ACCORDION
+    // ────────────────────────────────────────────────
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        const body = document.getElementById(trigger.getAttribute('aria-controls'));
+        const icon = trigger.querySelector('.accordion-icon');
+
+        if (isOpen) {
+          trigger.setAttribute('aria-expanded', 'false');
+          body.classList.remove('open');
+          icon.textContent = '+';
+        } else {
+          trigger.setAttribute('aria-expanded', 'true');
+          body.classList.add('open');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // ────────────────────────────────────────────────
+    // BOOKING FORM
+    // ────────────────────────────────────────────────
+    const form = document.getElementById('bookingForm');
+
+    function validateField(input, errorEl, validator) {
+      const valid = validator(input.value.trim());
+      input.classList.toggle('error', !valid);
+      errorEl.classList.toggle('visible', !valid);
+      return valid;
+    }
+
+    function isNotEmpty(v) { return v.length > 0; }
+    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function isPhone(v) { return v.replace(/[\s\-\(\)\+]/g, '').length >= 7; }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const v1 = validateField(form.firstName, document.getElementById('firstNameError'), isNotEmpty);
+      const v2 = validateField(form.lastName, document.getElementById('lastNameError'), isNotEmpty);
+      const v3 = validateField(form.email, document.getElementById('emailError'), isEmail);
+      const v4 = validateField(form.phone, document.getElementById('phoneError'), isPhone);
+
+      if (v1 && v2 && v3 && v4) {
+        openModal();
+        form.reset();
+        // clear error states
+        form.querySelectorAll('input').forEach(i => i.classList.remove('error'));
+        form.querySelectorAll('.error-msg').forEach(e => e.classList.remove('visible'));
+      }
+    });
+
+    // Live validation on blur
+    [
+      [form.firstName, 'firstNameError', isNotEmpty],
+      [form.lastName, 'lastNameError', isNotEmpty],
+      [form.email, 'emailError', isEmail],
+      [form.phone, 'phoneError', isPhone],
+    ].forEach(([input, errId, fn]) => {
+      input.addEventListener('blur', () => {
+        if (input.value.trim()) validateField(input, document.getElementById(errId), fn);
+      });
+    });
+
+    // ────────────────────────────────────────────────
+    // MODAL
+    // ────────────────────────────────────────────────
+    const modal = document.getElementById('successModal');
+    const closeBtn = document.getElementById('closeModal');
+
+    function openModal() {
+      modal.classList.add('visible');
+      closeBtn.focus();
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('visible');
+      document.body.style.overflow = '';
+      document.getElementById('bookingForm').querySelector('input').focus();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    // Click backdrop to close
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Escape to close
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('visible')) closeModal();
+    });
+  </script>
+</body>
+</html>
